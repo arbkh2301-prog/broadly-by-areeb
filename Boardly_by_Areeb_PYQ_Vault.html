@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boardly by Areeb | Class 12 CBSE</title>
+<style>
+:root{
+  --bg:#050505;
+  --panel:#111111;
+  --panel2:#181818;
+  --line:#292929;
+  --text:#F5F5F5;
+  --muted:#A3A3A3;
+  --blue:#4388FF;
+  --cyan:#69A3FF;
+  --gold:#E6B85C;
+  --green:#45C48A;
+  --red:#FF7777;
+}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#1b3157 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,Segoe UI,Arial}
+button,input,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.side{border-right:1px solid var(--line);padding:26px 17px;background:#0c1426;position:sticky;top:0;height:100vh}.brand{font-weight:850;font-size:20px;letter-spacing:-.7px}.brand span{color:var(--cyan)}.tag{font-size:11px;color:var(--muted);margin-top:4px}.nav{margin-top:34px;display:grid;gap:7px}.nav button{background:transparent;border:0;color:var(--muted);text-align:left;padding:11px 12px;border-radius:10px}.nav button.active,.nav button:hover{background:#1b2943;color:white}.nav small{display:block;color:#7185a7;font-size:10px;margin:23px 10px 7px;text-transform:uppercase;letter-spacing:1.2px}.sidefoot{position:absolute;bottom:22px;color:#7185a7;font-size:11px;line-height:1.6}.main{padding:30px clamp(18px,4vw,52px);max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:26px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.h1{font-size:clamp(27px,4vw,39px);letter-spacing:-1.5px;margin:4px 0}.sub{color:var(--muted)}.pill{border:1px solid var(--line);padding:8px 12px;border-radius:999px;color:#c4d4ee;font-size:12px;background:#121c30}
+.grid{display:grid;gap:15px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin:24px 0}.card{background:linear-gradient(145deg,#151f34,#10182a);border:1px solid var(--line);border-radius:16px;padding:18px}.statlabel{color:var(--muted);font-size:12px}.statnum{font-size:27px;font-weight:800;margin:4px 0}.statnote{font-size:11px;color:#7e91b2}.bar{height:7px;background:#26344d;border-radius:10px;overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:10px}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 0 13px}.sectionhead h2{font-size:20px;margin:0}.sectionhead p{color:var(--muted);font-size:12px;margin:3px 0 0}.subjects{grid-template-columns:repeat(3,minmax(0,1fr))}.subject{position:relative;overflow:hidden;cursor:pointer;transition:.2s}.subject:hover{transform:translateY(-3px);border-color:#5578a9}.subject .big{font-size:29px;font-weight:850}.subject .name{font-size:13px;color:var(--muted)}.subject .accent{position:absolute;width:95px;height:95px;border-radius:50%;right:-24px;top:-25px;opacity:.13}.subject button{border:0;background:#22324e;color:#e9f3ff;border-radius:8px;padding:8px 11px;margin-top:15px;font-size:12px}
+.toolbar{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}.toolbar input,.toolbar select{background:#111c30;border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:9px;min-width:150px}.toolbar input{flex:1;min-width:200px}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button,.filter{background:#17243a;border:1px solid var(--line);color:#b7c7e1;padding:8px 12px;border-radius:9px;font-size:12px}.tabs button.active,.filter.active{background:#28436a;color:#fff;border-color:#527eb6}
+.chapterlist{display:grid;gap:10px}.chapter{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}.chapter h3{font-size:14px;margin:0 0 3px}.chapter p{margin:0;color:var(--muted);font-size:11px}.meta{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:8px}.badge{font-size:10px;padding:3px 7px;border-radius:6px;background:#24334d;color:#c9d8f0}.high{color:#ffb5a7;background:#472a32}.medium{color:#f5d48c;background:#403724}.low{color:#8fe0bd;background:#1e3b37}.chapterright{text-align:right;min-width:95px}.weight{font-size:17px;font-weight:800}.weight small{font-size:10px;color:var(--muted);font-weight:500}.check{accent-color:#63d8b0;width:17px;height:17px}
+.detail{display:none;margin-top:12px;padding-top:13px;border-top:1px solid var(--line);grid-column:1/-1}.chapter.open .detail{display:block}.detail h4{font-size:11px;color:var(--cyan);text-transform:uppercase;letter-spacing:1px;margin:10px 0 5px}.detail ul{padding-left:18px;margin:4px 0;color:#c4d2e8;font-size:12px}.q{border-left:2px solid #4f8ed6;padding:8px 11px;background:#101b2e;margin:7px 0;border-radius:0 8px 8px 0;font-size:12px}.q b{color:#dceaff}.muted{color:var(--muted)}.notice{background:#18243a;border:1px solid #354968;padding:13px 15px;border-radius:12px;color:#b8c9e4;font-size:12px;margin:15px 0}.notice strong{color:#f2d28b}.two{grid-template-columns:1.3fr 1fr}.checkrow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #26334b;font-size:12px}.checkrow:last-child{border:0}.topicgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.topic{background:#111c30;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:12px}.topic small{display:block;color:var(--muted);margin-top:4px}
+footer{color:#7184a4;font-size:11px;margin:40px 0 12px}
+.piecard{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.pie{width:150px;height:150px;flex:0 0 150px;border-radius:50%;background:conic-gradient(#72a7ff 0 20%,#f5c76b 20% 30%,#55d6d0 30% 40%,#9b8cff 40% 65%,#61d6a4 65% 90%,#ff8585 90% 100%);position:relative}.pie:after{content:"";position:absolute;inset:38px;border-radius:50%;background:#121a2d;border:1px solid #273550}.legend{display:grid;grid-template-columns:1fr 1fr;gap:7px 14px;flex:1;min-width:180px}.leg{display:flex;gap:7px;align-items:center;color:#c5d3e9;font-size:11px}.swatch{width:9px;height:9px;border-radius:3px;flex:0 0 9px}.piecenter{position:absolute;z-index:1;inset:0;display:grid;place-content:center;text-align:center;font-size:11px;color:#dce8fa}.piecenter b{font-size:20px}
+.hidden{display:none!important}
+@media(max-width:850px){.app{grid-template-columns:1fr}.side{height:auto;position:relative;padding:15px 18px;border-right:0;border-bottom:1px solid var(--line)}.nav{display:flex;overflow:auto;margin-top:14px}.nav small,.sidefoot{display:none}.nav button{white-space:nowrap}.stats{grid-template-columns:repeat(2,1fr)}.subjects{grid-template-columns:1fr}.two{grid-template-columns:1fr}.main{padding:22px 16px}}
+@media(max-width:520px){.chapter{grid-template-columns:1fr auto}.chapterright{min-width:70px}.topicgrid{grid-template-columns:1fr}.top{align-items:start;flex-direction:column}}
+
+.resource-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.resource-actions a,.resource-actions button{border:1px solid #34435d;background:#17243a;color:#e8f0ff;border-radius:9px;padding:8px 11px;font:600 11px inherit;text-decoration:none;cursor:pointer}
+.resource-actions a.primary,.resource-actions button.primary{background:#c7ff22;color:#09111c;border-color:#c7ff22}
+.resource-panel{display:none;margin-top:12px;padding:14px;border:1px solid #354968;background:#101b2e;border-radius:12px;grid-column:1/-1}
+.resource-panel.show{display:block}
+.resource-panel h4{margin:0 0 8px;color:#b8eaff}
+.note-line{padding:7px 0;border-bottom:1px solid #26334b;color:#d4e0f2;font-size:12px}
+.quiz-option{display:block;width:100%;text-align:left;margin:7px 0;padding:10px;border:1px solid #354968;border-radius:9px;background:#17243a;color:#edf4ff;cursor:pointer}
+.quiz-option:disabled{opacity:1;cursor:default}
+.quiz-option.correct{border-color:#39c98b;background:#14372e}
+.quiz-option.wrong{border-color:#ed7c7c;background:#3a2028}
+
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:4px 0 28px}
+.feature-card{position:relative;overflow:hidden;min-height:210px;border-radius:24px;padding:24px;background:radial-gradient(circle at 88% 15%,var(--glow),transparent 42%),#0b0e17;border:1px solid var(--edge);box-shadow:0 12px 35px #0005}
+.feature-card h3{font-size:19px;margin:16px 0 5px;letter-spacing:-.5px}
+.feature-card p{font-size:13px;color:#a3aec3;margin:0 0 15px;max-width:95%}
+.feature-card .ficon{width:48px;height:48px;border-radius:16px;background:color-mix(in srgb,var(--edge) 25%,transparent);display:grid;place-items:center;font-size:24px;color:var(--edge)}
+.feature-card .arrow{position:absolute;right:22px;top:20px;color:#aab5ca;font-size:22px}
+.feature-card button{background:#151a25;color:#e9eef7;border:1px solid #343b49;border-radius:22px;padding:8px 14px;font-size:12px;font-weight:700}
+.feature-card button:hover{background:#c7ff22;color:#0b1017;border-color:#c7ff22}
+@media(max-width:850px){.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.feature-grid{grid-template-columns:1fr}}
+
+.vaultstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.vaultstat{background:#111c30;border:1px solid var(--line);border-radius:12px;padding:13px}.vaultstat b{font-size:22px;display:block}.vaultstat span{font-size:11px;color:var(--muted)}
+.vaultfilters{display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:9px;margin:15px 0}.vaultfilters select,.vaultfilters input{width:100%;background:#111c30;border:1px solid var(--line);color:var(--text);padding:10px;border-radius:9px}
+.vaultq{background:linear-gradient(145deg,#151f34,#10182a);border:1px solid var(--line);border-radius:13px;padding:15px;margin:10px 0}.vaultqtop{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.vaultq p{margin:10px 0;font-size:13px}.vaultanswer{display:none;background:#0d192b;border:1px solid #30435f;border-radius:9px;padding:10px;margin-top:9px;font-size:12px;color:#c7d8ef}.vaultanswer.show{display:block}.vaultactions{display:flex;gap:8px;flex-wrap:wrap}.vaultactions button{background:#203451;border:1px solid #405878;color:#eaf2ff;border-radius:8px;padding:7px 10px;font-size:11px}.vaultactions button.donebtn{background:#174233;border-color:#287b5c}.vaultpagination{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px 0}.vaultpagination button{background:#203451;color:#fff;border:1px solid #405878;border-radius:8px;padding:8px 13px}
+@media(max-width:800px){.vaultfilters{grid-template-columns:repeat(2,minmax(0,1fr))}.vaultstats{grid-template-columns:repeat(2,minmax(0,1fr))}}/* BOARDLY — PURE BLACK + ELECTRIC BLUE THEME */
+
+body {
+  background: #050505 !important;
+  color: #F5F5F5;
+}
+
+.side {
+  background: #090909 !important;
+  border-color: #252525 !important;
+}
+
+.nav button.active,
+.nav button:hover {
+  background: #142440 !important;
+  color: #FFFFFF !important;
+}
+
+.brand span,
+.eyebrow {
+  color: #4388FF !important;
+}
+
+.card,
+.vaultstat,
+.vaultq,
+.topic {
+  background: #111111 !important;
+  border-color: #292929 !important;
+}
+
+.pill,
+.toolbar input,
+.toolbar select,
+.vaultfilters input,
+.vaultfilters select {
+  background: #151515 !important;
+  color: #F5F5F5 !important;
+  border-color: #333333 !important;
+}
+
+.tabs button,
+.filter,
+.subject button,
+.vaultactions button,
+.vaultpagination button {
+  background: #171717 !important;
+  color: #DCE8FF !important;
+  border: 1px solid #343434 !important;
+}
+
+.tabs button.active,
+.filter.active {
+  background: #142B50 !important;
+  border-color: #4388FF !important;
+  color: #FFFFFF !important;
+}
+
+button:hover,
+.resource-actions a:hover {
+  border-color: #4388FF !important;
+}
+
+.bar {
+  background: #242424 !important;
+}
+
+.bar i {
+  background: linear-gradient(90deg,#4388FF,#79ADFF) !important;
+}
+
+.badge {
+  background: #1B1B1B;
+  color: #C8D9F5;
+}
+
+.q,
+.resource-panel,
+.vaultanswer {
+  background: #101010 !important;
+  border-color: #303030 !important;
+}
+
+.notice {
+  background: #101725 !important;
+  border-color: #243D65 !important;
+}
+
+.resource-actions a.primary,
+.resource-actions button.primary {
+  background: #4388FF !important;
+  color: #FFFFFF !important;
+  border-color: #4388FF !important;
+}
+
+.feature-card {
+  background: radial-gradient(
+    circle at 88% 15%,
+    #142B50,
+    transparent 45%
+  ), #101010 !important;
+  border-color: #303030 !important;
+}
+
+.feature-card .ficon {
+  color: #4388FF !important;
+  background: #142440 !important;
+}
+
+.feature-card button:hover {
+  background: #4388FF !important;
+  color: #FFFFFF !important;
+}
+
+input:focus,
+select:focus,
+button:focus-visible {
+  outline: 2px solid #4388FF;
+  outline-offset: 2px;
+}
+</style></head>
+<body><div class="app">
+<aside class="side"><div class="brand">Boardly <span>by Areeb</span></div><div class="tag">CLASS XII · CBSE 2026–27</div>
+<nav class="nav"><small>Workspace</small><button class="active" data-page="overview">◈ &nbsp;Overview</button><button data-page="chapters">▤ &nbsp;Chapter planner</button><button data-page="repeated">↻ &nbsp;Repeated topics</button><button data-page="paperpattern">◔ &nbsp;Paper pattern</button><button data-page="pyq">▣ &nbsp;PYQ practice</button><button data-page="vault">▦ &nbsp;PYQ Vault</button><button data-page="progress">◷ &nbsp;My progress</button><small>Quick links</small><button data-page="sources">↗ &nbsp;Official syllabus</button></nav>
+<div class="sidefoot">Built for focused board preparation.<br>Progress is saved in this browser.</div></aside>
+<main class="main">
+<header class="top"><div><div class="eyebrow">Your preparation cockpit</div><h1 class="h1" id="pagetitle">Good morning. Let's get systematic.</h1><div class="sub" id="pagesub">Prioritise by marks, master repeated patterns, then practise.</div></div><div class="pill">CBSE · 2026–27</div></header>
+<section id="overview">
+<div class="feature-grid">
+<div class="feature-card" style="--edge:#25baf0;--glow:#174e67"><div class="ficon">◎</div><span class="arrow">↗</span><h3>Chapter Priority Map</h3><p>All Class XII chapters ranked by priority, weightage and must-do topics.</p><button onclick="go('chapters')">☷ Topic Lists</button></div>
+<div class="feature-card" style="--edge:#a78bfa;--glow:#49316d"><div class="ficon">▤</div><span class="arrow">↗</span><h3>PYQ Papers & Practice</h3><p>Chapter-wise board-style questions, practice prompts and revision tracking.</p><button onclick="go('pyq')">☷ Open PYQ Practice</button></div>
+<div class="feature-card" style="--edge:#fb923c;--glow:#6b3d20"><div class="ficon">▣</div><span class="arrow">↗</span><h3>Test Series & Mocks</h3><p>Timed practice using the chapter question bank and official sample papers.</p><button onclick="go('pyq')">▥ Start Practice</button></div>
+<div class="feature-card" style="--edge:#34d399;--glow:#155843"><div class="ficon">▤</div><span class="arrow">↗</span><h3>Short Notes Library</h3><p>Open concise topic checklists and high-value revision notes inside every chapter.</p><button onclick="go('chapters')">▱ Browse Notes</button></div>
+<div class="feature-card" style="--edge:#f472b6;--glow:#66304f"><div class="ficon">⌑</div><span class="arrow">↗</span><h3>NCERT to PYQ Mapping</h3><p>Open official NCERT textbooks, then practise the related chapter prompts.</p><button onclick="window.open('https://ncert.nic.in/textbook.php','_blank')">▣ NCERT PDFs</button></div>
+<div class="feature-card" style="--edge:#facc15;--glow:#66521a"><div class="ficon">?</div><span class="arrow">↗</span><h3>Ask a Doubt</h3><p>Use the chapter prompt as a starting point and record what you need explained.</p><button onclick="go('pyq')">✧ Open Practice Room</button></div>
+</div>
+
+<div class="grid stats">
+<div class="card"><div class="statlabel">Chapters completed</div><div class="statnum" id="doneCount">0 / 50</div><div class="statnote">Across Physics, Chemistry & Maths</div><div class="bar"><i id="doneBar" style="width:0%"></i></div></div>
+<div class="card"><div class="statlabel">Overall completion</div><div class="statnum" id="percent">0%</div><div class="statnote">Based on chapters marked complete</div><div class="bar"><i id="percentBar" style="width:0%"></i></div></div>
+<div class="card"><div class="statlabel">Theory marks in PCM</div><div class="statnum">220</div><div class="statnote">Physics 70 · Chemistry 70 · Maths 80 · Biology 70</div></div>
+<div class="card"><div class="statlabel">High-priority chapters</div><div class="statnum" id="highCount">—</div><div class="statnote">Priority is a study recommendation, not a prediction</div></div>
+</div>
+<div class="sectionhead"><div><h2>Choose your subject</h2><p>Open a subject to see chapters, weightage, topics and practice prompts.</p></div></div>
+<div class="grid subjects">
+<div class="card subject" data-subject="Physics"><div class="accent" style="background:#72a7ff"></div><div class="eyebrow" style="color:#72a7ff">01 · Physics</div><div class="big">14 Chapters</div><div class="name">Theory paper · 70 marks</div><button>Explore Physics →</button></div>
+<div class="card subject" data-subject="Chemistry"><div class="accent" style="background:#61d6a4"></div><div class="eyebrow" style="color:#61d6a4">02 · Chemistry</div><div class="big">10 Chapters</div><div class="name">Theory paper · 70 marks</div><button>Explore Chemistry →</button></div>
+<div class="card subject" data-subject="Mathematics"><div class="accent" style="background:#f5c76b"></div><div class="eyebrow" style="color:#f5c76b">03 · Mathematics</div><div class="big">13 Chapters</div><div class="name">Theory paper · 80 marks</div><button>Explore Mathematics →</button></div>
+<div class="card subject" data-subject="Biology"><div class="accent" style="background:#c28cff"></div><div class="eyebrow" style="color:#c28cff">04 · Biology</div><div class="big">13 Chapters</div><div class="name">Theory paper · 70 marks</div><button>Explore Biology →</button></div>
+</div>
+<div class="notice"><strong>Weightage honesty:</strong> Chemistry has chapter-wise marks in the CBSE course structure. Physics and Mathematics publish unit-wise marks, not fixed chapter-wise marks. Any chapter split shown for those subjects is an indicative planning estimate—not a CBSE guarantee.</div>
+<div class="sectionhead"><div><h2>Today's smart priorities</h2><p>Start with high-return chapters, but don't ignore the rest of the syllabus.</p></div></div>
+<div class="grid two"><div class="card"><h3 style="margin-top:0">Recommended order</h3><div id="priorityList"></div></div><div class="card"><h3 style="margin-top:0">Preparation rule</h3><div class="checkrow"><span>1. Learn NCERT concepts and examples</span><span class="badge">Concepts</span></div><div class="checkrow"><span>2. Solve chapter-wise PYQs</span><span class="badge">Practice</span></div><div class="checkrow"><span>3. Redo mistakes without looking</span><span class="badge">Retention</span></div><div class="checkrow"><span>4. Attempt timed sample papers</span><span class="badge">Exam mode</span></div></div></div>
+</section>
+<section id="chapters" class="hidden"><div class="sectionhead"><div><h2>Chapter planner</h2><p>Search, filter, expand a chapter and tick it off when genuinely complete.</p></div></div>
+<div class="tabs" id="subjectTabs"><button class="active" data-sub="Physics">Physics</button><button data-sub="Chemistry">Chemistry</button><button data-sub="Mathematics">Mathematics</button><button data-sub="Biology">Biology</button></div>
+<div class="toolbar"><input id="search" placeholder="Search chapter or topic…"><select id="priorityFilter"><option value="all">All priorities</option><option value="High">High priority</option><option value="Medium">Medium priority</option><option value="Low">Low priority</option></select><select id="statusFilter"><option value="all">All status</option><option value="done">Completed</option><option value="todo">Not completed</option></select></div>
+<div class="notice" id="weightNote"></div><div class="chapterlist" id="chapterList"></div></section>
+<section id="repeated" class="hidden"><div class="sectionhead"><div><h2>Most repeated topic patterns</h2><p>High-frequency concepts and question formats to practise first.</p></div></div><div class="tabs" id="repeatTabs"><button class="active" data-sub="Physics">Physics</button><button data-sub="Chemistry">Chemistry</button><button data-sub="Mathematics">Mathematics</button><button data-sub="Biology">Biology</button></div><div class="grid topicgrid" id="repeatList"></div><div class="notice">“Repeated” means a recurring concept or question pattern across board-style practice—not a promise that the same question will appear again.</div></section>
+<section id="pyq" class="hidden"><div class="sectionhead"><div><h2>PYQ practice room</h2><p>Attempt these representative board-style prompts. Tick only after solving independently.</p></div></div><div class="tabs" id="pyqTabs"><button class="active" data-sub="Physics">Physics</button><button data-sub="Chemistry">Chemistry</button><button data-sub="Mathematics">Mathematics</button><button data-sub="Biology">Biology</button></div><div class="toolbar"><input id="pyqSearch" placeholder="Search a question or chapter…"><select id="pyqType"><option value="all">All question types</option><option>1–2 marks</option><option>3 marks</option><option>5 marks</option><option>Case-based / competency</option></select></div><div id="pyqList" class="chapterlist"></div><div class="notice">These are paraphrased practice prompts based on recurring CBSE question styles, not a year-labelled verbatim archive. For exact official papers and marking schemes, use the CBSE sample-paper portal linked under Official syllabus.</div></section>
+
+<section id="paperpattern" class="hidden">
+<div class="sectionhead"><div><h2>Question-type distribution</h2><p>Visual guide to the kinds of questions to prepare across each subject.</p></div></div>
+<div class="notice"><strong>Important:</strong> These pie charts are illustrative planning estimates, not an official CBSE marks blueprint. The exact number, marks and mix of MCQs, assertion–reason, very short, short, long and case-based questions can vary by subject and paper. Always use the latest CBSE sample paper and marking scheme for the official pattern.</div>
+<div class="tabs" id="patternTabs"><button class="active" data-sub="Physics">Physics</button><button data-sub="Chemistry">Chemistry</button><button data-sub="Mathematics">Mathematics</button><button data-sub="Biology">Biology</button></div>
+<div class="grid" id="patternCharts" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:14px"></div>
+<div class="card" style="margin-top:15px"><h3 style="margin-top:0">How to use this</h3>
+<div class="checkrow"><span><b>MCQ + Assertion–Reason</b><small class="muted"> · practise concepts, NCERT lines and common traps</small></span><span class="badge">Objective</span></div>
+<div class="checkrow"><span><b>Very short + Short answer</b><small class="muted"> · definitions, reasons, formula use and 2–3 step answers</small></span><span class="badge">Written</span></div>
+<div class="checkrow"><span><b>Long answer</b><small class="muted"> · derivations, numericals, mechanisms, diagrams and proofs</small></span><span class="badge">Detailed</span></div>
+<div class="checkrow"><span><b>Case-based</b><small class="muted"> · read the passage/data carefully, then apply concepts</small></span><span class="badge">Application</span></div>
+</div>
+</section>
+
+<section id="vault" class="hidden"><div class="sectionhead"><div><h2>Boardly PYQ Vault</h2><p>60 chapter-wise practice prompts per chapter, with mixed CBSE question formats.</p></div></div>
+<div class="notice"><strong>Accuracy label:</strong> The questions currently generated in this vault are clearly labelled <b>CBSE-pattern practice</b>, not verified past-paper questions. No question is assigned a fake examination year. Verified PYQs will be added only when matched to an official paper/source.</div>
+<div class="vaultstats"><div class="vaultstat"><b id="vaultTotal">3,000</b><span>Practice questions</span></div><div class="vaultstat"><b id="vaultChapters">50</b><span>Chapters</span></div><div class="vaultstat"><b>6</b><span>Question formats</span></div><div class="vaultstat"><b>4</b><span>Subjects</span></div></div>
+<div class="vaultfilters"><select id="vaultSubject"><option>Physics</option><option>Chemistry</option><option>Mathematics</option><option>Biology</option></select><select id="vaultChapter"><option value="all">All chapters</option></select><select id="vaultPattern"><option value="all">All patterns</option><option>MCQ-style</option><option>Assertion–Reason</option><option>2-mark</option><option>3-mark</option><option>Case-based</option><option>5-mark</option></select><select id="vaultMarks"><option value="all">All marks</option><option value="1">1 mark</option><option value="2">2 marks</option><option value="3">3 marks</option><option value="4">4 marks</option><option value="5">5 marks</option></select><input id="vaultSearch" placeholder="Search topic or question..."><select id="vaultStatus"><option value="all">All questions</option><option value="unsolved">Not solved</option><option value="solved">Solved by me</option></select></div>
+<div class="toolbar"><span class="badge" id="vaultCount">Showing 60 questions</span><span class="badge">Source: CBSE-style practice bank</span></div><div id="vaultList"></div><div class="vaultpagination"><button id="vaultPrev">← Previous</button><span class="muted" id="vaultPage">Page 1</span><button id="vaultNext">Next →</button></div>
+<div class="notice">To turn this into a genuine 2022–2026 PYQ archive, provide official CBSE question-paper PDFs or source links. We can then map each question to its paper, year, set and chapter instead of guessing.</div></section>
+<section id="progress" class="hidden"><div class="sectionhead"><div><h2>Your progress</h2><p>Honest tracking beats optimistic tracking. Mark a chapter done only after practice.</p></div></div><div class="grid two"><div class="card"><h3>Subject completion</h3><div id="subjectProgress"></div></div><div class="card"><h3>Completion checklist</h3><div class="checkrow"><span>Read / understood NCERT</span><span class="muted">Your own check</span></div><div class="checkrow"><span>Formulae / reactions revised</span><span class="muted">Your own check</span></div><div class="checkrow"><span>PYQs solved without help</span><span class="muted">Your own check</span></div><div class="checkrow"><span>Errors revised after 48 hours</span><span class="muted">Your own check</span></div></div></div><button class="filter" style="margin-top:15px" id="reset">Reset all chapter ticks</button></section>
+<section id="sources" class="hidden"><div class="sectionhead"><div><h2>Official syllabus & papers</h2><p>Use official documents as the source of truth for syllabus and assessment.</p></div></div><div class="card"><h3>NCERT Class XII Textbooks (PDF)</h3><p class="muted">Official NCERT textbook portal. Choose Class XII and your subject to open the relevant book PDF.</p><a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener">Open NCERT textbooks ↗</a><hr style="border-color:var(--line);margin:18px 0"><h3>CBSE Curriculum 2026–27</h3><p class="muted">The official curriculum page links the Class XI–XII subject syllabi.</p><a href="https://cbseacademic.nic.in/curriculum_2027.html" target="_blank" rel="noopener">Open CBSE curriculum ↗</a><hr style="border-color:var(--line);margin:18px 0"><h3>Class XII Sample Question Papers & Marking Schemes</h3><p class="muted">Official sample papers and marking schemes for Physics, Chemistry and Mathematics.</p><a href="https://cbseacademic.nic.in/SQP_CLASSXii_2026-27.html" target="_blank" rel="noopener">Open CBSE sample papers ↗</a><div class="notice">The site is preloaded with the 2026–27 CBSE course structure. Check the official syllabus for deletions, scope and updates before final preparation.</div></div></section>
+<footer>BOARDLY BY AREEB · Personal study dashboard · Your ticks are stored locally in this browser. No account or data upload.</footer>
+</main></div>
+<script>
+const D={
+Physics:{note:"Official CBSE unit-wise marks: Electrostatics + Current Electricity 16; Magnetism + EMI/AC 17; EM Waves + Optics 18; Dual Nature + Atoms & Nuclei 12; Semiconductor 7. Chapter values below are planning estimates only.",chapters:[
+["Electric Charges and Fields",5,"High","Coulomb's law; superposition; electric field and field lines; dipole field and torque; electric flux; Gauss theorem applications","Gauss law: infinite line charge, infinite plane sheet and spherical shell; dipole axial/equatorial field; torque on dipole","Derive/apply Gauss's law for a symmetric charge distribution.","3 marks"],
+["Electrostatic Potential and Capacitance",5,"High","Potential due to point charge and dipole; equipotential surfaces; capacitors in series/parallel; parallel-plate capacitor; dielectric","Energy stored formula; capacitor combinations; potential energy of charge system","Find equivalent capacitance and energy stored after connection.","3 marks"],
+["Current Electricity",6,"High","Drift velocity; Ohm's law; resistivity; cells and internal resistance; Kirchhoff rules; Wheatstone bridge","Kirchhoff loop numericals; cells in series/parallel; Wheatstone bridge; V-I graph","Solve a circuit using Kirchhoff's rules and calculate current.","5 marks"],
+["Moving Charges and Magnetism",5,"High","Lorentz force; motion in magnetic field; Biot-Savart law; Ampere law; force between parallel wires; galvanometer","Field due to circular loop; force on current-carrying wire; moving-coil galvanometer conversion","Explain conversion of galvanometer into ammeter or voltmeter.","3 marks"],
+["Magnetism and Matter",2,"Low","Bar magnet as equivalent solenoid; field lines; dia-, para- and ferromagnetism","Magnetic materials comparison; temperature effect","Compare magnetic substances with examples.","1–2 marks"],
+["Electromagnetic Induction",5,"High","Faraday laws; Lenz law; induced emf; self and mutual induction","Direction of induced current; flux-change numericals; self-inductance","Apply Lenz's law to determine direction of induced current.","3 marks"],
+["Alternating Current",5,"High","Peak and RMS values; reactance; impedance; LCR circuit; resonance; power factor; transformer","Series LCR impedance; resonance; transformer principle and losses","Calculate impedance/current in a series LCR circuit.","3 marks"],
+["Electromagnetic Waves",2,"Low","Displacement current; properties; transverse nature; spectrum and uses","Order of spectrum; applications; properties","Arrange EM spectrum and state uses of selected bands.","1–2 marks"],
+["Ray Optics and Optical Instruments",11,"High","Mirror/lens formula; refraction; TIR; prism; lens maker; microscope and telescope","Ray diagrams; lens combination; prism; optical instruments","Derive or apply lens maker's formula / solve an optical instrument numerical.","5 marks"],
+["Wave Optics",5,"High","Huygens principle; reflection/refraction; YDSE; coherent sources; diffraction","YDSE fringe width; path difference; Huygens wavefront","Use YDSE relation to calculate fringe width after a change.","3 marks"],
+["Dual Nature of Radiation and Matter",4,"Medium","Photoelectric effect; Einstein equation; graphs; de Broglie wavelength","Stopping potential graphs; threshold frequency; de Broglie numericals","Interpret a photoelectric-effect graph using Einstein's equation.","3 marks"],
+["Atoms",3,"Medium","Rutherford model; Bohr model; radius, velocity and energy; hydrogen spectrum","Bohr radius/energy relations; transitions and spectral lines","Calculate photon energy for a transition between Bohr orbits.","3 marks"],
+["Nuclei",5,"Medium","Nuclear size; mass defect; binding energy; fission and fusion","Binding energy per nucleon graph; mass defect calculation","Calculate mass defect and binding energy.","3 marks"],
+["Semiconductor Electronics",7,"High","Energy bands; intrinsic/extrinsic semiconductors; p-n junction; diode characteristics; rectifier","Forward/reverse bias; diode I-V curve; rectifier working","Explain a p-n junction diode under forward and reverse bias.","3 marks"]]},
+Chemistry:{note:"Official CBSE chapter-wise theory marks for 2026–27. Total 70 marks. These are syllabus weightages, not guaranteed exact questions.",chapters:[
+["Solutions",7,"High","Concentration terms; Raoult's law; ideal/non-ideal solutions; colligative properties; abnormal molar mass","Osmotic pressure; elevation/depression; van't Hoff factor; numericals","Calculate molar mass using a colligative property.","3 marks"],
+["Electrochemistry",9,"High","Electrochemical cells; Nernst equation; conductance; Kohlrausch law; electrolysis; batteries and corrosion","Nernst numericals; cell notation; ΔG and Ecell; conductivity vs molar conductivity","Calculate cell potential using the Nernst equation.","5 marks"],
+["Chemical Kinetics",7,"High","Rate law; order and molecularity; integrated rate equations; half-life; Arrhenius equation","First-order numericals; units of rate constant; activation energy","Derive/use the integrated first-order rate equation.","3 marks"],
+["d- and f-Block Elements",7,"Medium","Electronic configuration; oxidation states; colour; magnetic properties; trends; lanthanoid contraction","Reasoning questions; KMnO4 and K2Cr2O7 reactions; lanthanoid contraction","Explain trends in oxidation states and colour of transition ions.","3 marks"],
+["Coordination Compounds",7,"High","Nomenclature; isomerism; VBT; CFT; bonding; magnetic behaviour","IUPAC naming; oxidation state; hybridisation and geometry; isomer count","Name a coordination compound and predict geometry/magnetism.","5 marks"],
+["Haloalkanes and Haloarenes",6,"Medium","SN1/SN2; preparation; properties; stereochemical ideas; haloarene reactivity","Conversions; order of reactivity; mechanism comparison; named reactions","Distinguish SN1 and SN2 mechanisms with examples.","3 marks"],
+["Alcohols, Phenols and Ethers",6,"Medium","Preparation; acidity; reactions of alcohols/phenols; ether cleavage","Phenol acidity; Williamson synthesis; conversions; distinguishing tests","Complete an organic conversion involving phenol or alcohol.","3 marks"],
+["Aldehydes, Ketones and Carboxylic Acids",8,"High","Nucleophilic addition; oxidation/reduction; aldol; Cannizzaro; acids and derivatives","Named reactions; tests; conversions; acidity order","Identify products in aldol or Cannizzaro reaction.","5 marks"],
+["Amines",6,"Medium","Classification; basicity; preparation; diazonium salts; reactions","Basicity order; Hinsberg test; diazotisation and coupling","Explain the basicity order of given amines.","3 marks"],
+["Biomolecules",7,"High","Carbohydrates; glucose; proteins; enzymes; vitamins; nucleic acids","Reducing/non-reducing sugars; peptide bond; vitamin deficiency; DNA/RNA","Differentiate DNA and RNA or classify carbohydrates.","3 marks"]]},
+Mathematics:{note:"Official CBSE unit-wise marks: Relations & Functions 8; Algebra 10; Calculus 35; Vectors & 3D 14; Linear Programming 5; Probability 8. Chapter splits below are approximate planning estimates, not official.",chapters:[
+["Relations and Functions",5,"Medium","Types of relations; equivalence relation; one-one and onto functions","Check reflexive/symmetric/transitive; one-one/onto proof","Test whether a relation is an equivalence relation.","3 marks"],
+["Inverse Trigonometric Functions",3,"Low","Principal value branches; domain/range; identities and graphs","Simplify inverse-trig expressions; principal value","Evaluate an inverse-trigonometric expression using principal values.","1–2 marks"],
+["Matrices",5,"High","Types; operations; transpose; symmetric/skew-symmetric; inverse","Matrix multiplication; solve equations; properties","Find an inverse of a matrix and verify it.","3 marks"],
+["Determinants",5,"High","Properties; minors/cofactors; adjoint/inverse; area; linear equations","Evaluate using properties; consistency; solve 2/3 variable equations","Solve a system of linear equations using inverse matrix.","5 marks"],
+["Continuity and Differentiability",9,"High","Continuity; differentiability; chain rule; implicit/log differentiation; second derivatives","Continuity at a point; derivatives; logarithmic differentiation","Find a parameter for continuity/differentiability at a point.","3 marks"],
+["Applications of Derivatives",6,"High","Rate of change; increasing/decreasing; maxima/minima; tangents and normals","Monotonicity intervals; optimization word problems","Find local maxima/minima using derivatives.","5 marks"],
+["Integrals",12,"High","Indefinite integrals; substitution; parts; partial fractions; definite integrals and properties","Standard forms; definite integral properties; area-related setup","Evaluate an integral using integration by parts or substitution.","5 marks"],
+["Applications of Integrals",4,"Medium","Area under curves; area between curves; standard regions","Set up limits and calculate bounded area","Find area enclosed by a curve and a line.","3 marks"],
+["Differential Equations",4,"Medium","Order/degree; formation; variable separable; linear differential equations","Form and solve first-order differential equations","Solve a first-order linear differential equation.","3 marks"],
+["Vector Algebra",5,"High","Vectors; dot/cross product; projection; angle; area","Scalar/vector product numericals; geometric applications","Find angle or area using dot/cross product.","3 marks"],
+["Three Dimensional Geometry",9,"High","Direction ratios/cosines; line equations; angle between lines; shortest distance","Cartesian/vector line form; intersection and skew lines","Find the shortest distance between two skew lines.","5 marks"],
+["Linear Programming",5,"Medium","Constraints; feasible region; corner point method; objective function","Graphical solution; bounded/unbounded feasible regions","Maximise or minimise an objective function graphically.","5 marks"],
+["Probability",8,"High","Conditional probability; multiplication theorem; total probability; Bayes theorem; random variables","Bayes theorem; conditional probability; distribution and mean","Solve a Bayes theorem problem from a real-life context.","4 marks"]
+]}
+,Biology:{note:"CBSE Class XII Biology theory: 70 marks. Official unit-wise weightage: Reproduction 16; Genetics and Evolution 20; Biology and Human Welfare 12; Biotechnology 12; Ecology 10. Chapter-level figures below are indicative planning estimates, not fixed CBSE allocations.",chapters:[
+["Sexual Reproduction in Flowering Plants",6,"High","Flower structure; microsporogenesis; megasporogenesis; pollination; double fertilisation; endosperm; embryo; apomixis and polyembryony","Double fertilisation; pollen-pistil interaction; embryo sac diagram; post-fertilisation events","Explain double fertilisation and trace the development of the post-fertilisation structures.","5 marks"],
+["Human Reproduction",6,"High","Male and female reproductive systems; gametogenesis; menstrual cycle; fertilisation; implantation; pregnancy; parturition; lactation","Spermatogenesis vs oogenesis; menstrual cycle hormones; fertilisation and implantation diagrams","Describe the menstrual cycle and hormonal regulation.","5 marks"],
+["Reproductive Health",4,"Medium","Population control; contraception; MTP; STIs; infertility; assisted reproductive technologies","Contraceptive methods; ART comparisons; causes and prevention of STIs","Compare contraceptive methods and explain the role of reproductive health programmes.","3 marks"],
+["Principles of Inheritance and Variation",8,"High","Mendel's laws; monohybrid/dihybrid crosses; incomplete dominance; codominance; multiple alleles; linkage; sex determination; genetic disorders","Pedigree analysis; blood groups; test cross; sex-linked inheritance; chromosomal disorders","Solve a Mendelian cross and explain the inheritance pattern.","5 marks"],
+["Molecular Basis of Inheritance",8,"High","DNA/RNA structure; replication; transcription; genetic code; translation; lac operon; Human Genome Project; DNA fingerprinting","Replication fork; transcription vs translation; lac operon; DNA fingerprinting steps","Explain DNA replication or the regulation of gene expression in the lac operon.","5 marks"],
+["Evolution",4,"Medium","Origin of life; evidences; Darwinism; natural selection; Hardy-Weinberg principle; human evolution","Hardy-Weinberg numerical; adaptive radiation; convergent/divergent evolution","Apply the Hardy-Weinberg principle to a population problem.","3 marks"],
+["Human Health and Disease",6,"High","Pathogens; immunity; antibodies; vaccination; AIDS; cancer; drug and alcohol abuse","Innate vs acquired immunity; antibody structure; AIDS transmission/prevention; cancer basics","Explain the immune response and distinguish innate from acquired immunity.","5 marks"],
+["Microbes in Human Welfare",6,"Medium","Household and industrial products; sewage treatment; biogas; biocontrol; biofertilisers","Sewage treatment stages; BOD; microbes in food and industry; biocontrol agents","Explain sewage treatment and the role of microbes in reducing BOD.","3 marks"],
+["Biotechnology: Principles and Processes",6,"High","Recombinant DNA technology; restriction enzymes; vectors; PCR; cloning; bioreactors; downstream processing","Steps of recombinant DNA technology; PCR; restriction enzyme action; vector features","Describe the major steps involved in recombinant DNA technology.","5 marks"],
+["Biotechnology and its Applications",6,"High","GM crops; Bt cotton; RNA interference; gene therapy; molecular diagnosis; transgenic animals; biopiracy","Bt toxin mechanism; insulin production; gene therapy; PCR/ELISA applications","Explain how Bt cotton protects plants against insect pests.","3 marks"],
+["Organisms and Populations",3,"Medium","Population attributes; growth curves; interactions; adaptations; responses to abiotic factors","Exponential/logistic growth; population interactions; adaptations","Interpret population growth curves and identify the carrying capacity.","3 marks"],
+["Ecosystem",4,"Medium","Productivity; decomposition; energy flow; ecological pyramids; nutrient cycling","10% law; energy-flow diagram; decomposition factors; ecological pyramids","Explain energy flow through a food chain and the 10% law.","3 marks"],
+["Biodiversity and Conservation",3,"Medium","Patterns of biodiversity; importance; loss; hotspots; in-situ and ex-situ conservation","Causes of biodiversity loss; hotspots; protected areas; conservation methods","Differentiate in-situ and ex-situ conservation with examples.","3 marks"]
+]}
+}
+
+const repeated={
+Physics:["Gauss theorem applications and symmetry","Electric dipole: axial/equatorial field and torque","Capacitor combinations and dielectric insertion","Kirchhoff loop rules and Wheatstone bridge","Magnetic field due to loop / force on parallel wires","Galvanometer conversion","Lenz law and induced emf","Series LCR resonance and transformer","Ray optics: lens/mirror formula and instruments","YDSE fringe width and Huygens principle","Photoelectric graphs and Einstein equation","Binding energy per nucleon and semiconductor diode"],
+Chemistry:["Colligative property numericals and van't Hoff factor","Nernst equation and cell potential","Conductivity, molar conductivity and Kohlrausch law","First-order kinetics and half-life","Coordination nomenclature, isomerism and CFT","d/f-block trends and KMnO4 / K2Cr2O7","SN1/SN2 and haloarene reactivity","Phenol acidity and Williamson ether synthesis","Aldol, Cannizzaro and organic conversions","Amines basicity and diazonium salts","Carbohydrates, proteins, vitamins and nucleic acids"],
+Mathematics:["Equivalence relation and one-one / onto","Matrix inverse and system of equations","Determinant properties and area of triangle","Continuity/differentiability parameter questions","Increasing/decreasing and maxima/minima","Definite integral properties","Area bounded by curves","Linear differential equations","Vector dot/cross product applications","Shortest distance between skew lines","LPP corner-point optimisation","Conditional probability and Bayes theorem"],
+Biology:["Double fertilisation and development of embryo/endosperm","Human reproductive systems and menstrual cycle","Contraceptive methods and assisted reproductive technologies","Mendelian crosses, pedigree and blood-group inheritance","DNA replication, transcription, translation and lac operon","Hardy-Weinberg principle and evolutionary evidence","Innate/acquired immunity, AIDS and cancer","Sewage treatment, BOD and biogas production","Recombinant DNA steps, PCR and restriction enzymes","Bt cotton, RNA interference and gene therapy","Population growth curves and species interactions","Energy flow, 10% law and ecological pyramids","Biodiversity loss, hotspots and conservation"]
+};
+const questions={
+Physics:[
+["Electric Charges and Fields","State Gauss's theorem and use it to obtain the electric field due to an infinitely long uniformly charged straight wire.","5 marks"],
+["Electrostatic Potential and Capacitance","Derive the expression for capacitance of a parallel-plate capacitor; discuss the effect of a dielectric.","3 marks"],
+["Current Electricity","A circuit contains cells and resistors. Apply Kirchhoff's rules to determine branch currents.","5 marks"],
+["Moving Charges and Magnetism","Explain the principle and working of a moving-coil galvanometer. How can its range be increased?","3 marks"],
+["Electromagnetic Induction","State Faraday's laws and Lenz's law. Explain the direction of induced current in a changing-flux situation.","3 marks"],
+["Alternating Current","Obtain the impedance of a series LCR circuit and state the condition for resonance.","5 marks"],
+["Ray Optics and Optical Instruments","Draw a ray diagram and obtain the magnifying power of an astronomical telescope in normal adjustment.","5 marks"],
+["Wave Optics","In Young's double-slit experiment, explain how fringe width changes when wavelength or slit separation changes.","3 marks"],
+["Dual Nature of Radiation and Matter","Use Einstein's photoelectric equation to explain the effect of frequency on stopping potential.","3 marks"],
+["Nuclei","Define mass defect and binding energy per nucleon. Interpret the binding-energy curve.","3 marks"],
+["Semiconductor Electronics","Draw and explain the I–V characteristics of a p-n junction diode in forward and reverse bias.","3 marks"]],
+Chemistry:[
+["Solutions","A solution shows a given depression in freezing point. Calculate its molar mass, accounting for van't Hoff factor.","3 marks"],
+["Electrochemistry","Calculate the EMF of an electrochemical cell under non-standard conditions using the Nernst equation.","5 marks"],
+["Chemical Kinetics","For a first-order reaction, establish the relation between rate constant and half-life and solve a numerical.","3 marks"],
+["Coordination Compounds","Write IUPAC names, oxidation states, coordination numbers and likely geometries for given complexes.","5 marks"],
+["d- and f-Block Elements","Account for variable oxidation states, colour and catalytic behaviour of transition elements.","3 marks"],
+["Haloalkanes and Haloarenes","Compare SN1 and SN2 mechanisms and explain the reactivity difference of haloalkanes.","3 marks"],
+["Alcohols, Phenols and Ethers","Explain why phenol is more acidic than alcohol and write a suitable reaction.","3 marks"],
+["Aldehydes, Ketones and Carboxylic Acids","Predict products and identify the reaction in aldol condensation or Cannizzaro reaction.","5 marks"],
+["Amines","Arrange the given amines in basicity order and justify the trend.","3 marks"],
+["Biomolecules","Differentiate between DNA and RNA; explain peptide linkage or reducing sugars.","3 marks"]],
+Mathematics:[
+["Relations and Functions","Check whether a given relation is reflexive, symmetric and transitive; hence classify it.","3 marks"],
+["Matrices","Find the inverse of a matrix and use it to solve a system of linear equations.","5 marks"],
+["Determinants","Evaluate a determinant using properties and use it to find the area of a triangle.","3 marks"],
+["Continuity and Differentiability","Find the value of a parameter so that a piecewise function is continuous and differentiable.","3 marks"],
+["Applications of Derivatives","Find intervals of increase/decrease and local extrema of a given function.","5 marks"],
+["Integrals","Evaluate an integral using substitution, partial fractions or integration by parts.","5 marks"],
+["Applications of Integrals","Find the area enclosed between a parabola and a line / coordinate axis.","3 marks"],
+["Differential Equations","Form and solve a first-order linear differential equation with an initial condition.","3 marks"],
+["Vector Algebra","Use dot and cross products to calculate an angle, projection or area.","3 marks"],
+["Three Dimensional Geometry","Find the shortest distance between two skew lines or angle between two lines.","5 marks"],
+["Linear Programming","Solve a graphical LPP and identify the optimal corner point.","5 marks"],
+["Probability","Solve a conditional probability or Bayes theorem question using a probability tree/table.","Case-based / competency"]],
+Biology:[
+["Sexual Reproduction in Flowering Plants","Explain double fertilisation in angiosperms. Add a labelled diagram of the mature embryo sac.","5 marks"],
+["Human Reproduction","Describe the phases of the menstrual cycle and the hormonal changes associated with them.","5 marks"],
+["Reproductive Health","Explain any three contraceptive methods and state their mode of action.","3 marks"],
+["Principles of Inheritance and Variation","A genetics cross is given. Work out the F2 phenotypic ratio and explain the law demonstrated.","5 marks"],
+["Molecular Basis of Inheritance","Explain DNA replication with a labelled replication-fork diagram.","5 marks"],
+["Evolution","State the Hardy-Weinberg principle and explain factors that can disturb genetic equilibrium.","3 marks"],
+["Human Health and Disease","Differentiate innate and acquired immunity. Explain the role of vaccination.","5 marks"],
+["Microbes in Human Welfare","Describe the stages of sewage treatment and explain the significance of BOD.","3 marks"],
+["Biotechnology: Principles and Processes","Explain the main steps of recombinant DNA technology and the role of restriction enzymes.","5 marks"],
+["Biotechnology and its Applications","Explain the basis of Bt cotton and how the Bt toxin affects insect pests.","3 marks"],
+["Organisms and Populations","Draw and distinguish exponential and logistic population growth curves.","3 marks"],
+["Ecosystem","Explain energy flow in an ecosystem and the 10% law with a suitable food chain.","3 marks"],
+["Biodiversity and Conservation","Explain the major causes of biodiversity loss and compare in-situ and ex-situ conservation.","5 marks"]]}
+let subject="Physics",page="overview";
+const done=JSON.parse(localStorage.getItem("pcmDone")||"{}");
+function key(s,c){return s+"|"+c}
+function all(){return Object.entries(D).flatMap(([s,d])=>d.chapters.map(c=>({s,c:c[0],p:c[2]})))}
+function updateStats(){let a=all(),n=a.filter(x=>done[key(x.s,x.c)]).length;document.getElementById("doneCount").textContent=n+" / "+a.length;document.getElementById("percent").textContent=Math.round(n/a.length*100)+"%";document.getElementById("doneBar").style.width=n/a.length*100+"%";document.getElementById("percentBar").style.width=n/a.length*100+"%";document.getElementById("highCount").textContent=a.filter(x=>x.p==="High").length}
+function go(p){page=p;document.querySelectorAll("main section").forEach(x=>x.classList.add("hidden"));document.getElementById(p).classList.remove("hidden");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));let titles={overview:["Good morning. Let's get systematic.","Prioritise by marks, master repeated patterns, then practise."],chapters:["Chapter planner","A chapter is complete only when you can solve questions independently."],repeated:["Repeated topics","Revise patterns that repeatedly test core concepts."],paperpattern:["Question-type distribution","Understand the mix of objective, written and application-based questions."],pyq:["PYQ practice room","Build speed and accuracy through exam-style practice."],vault:["Boardly PYQ Vault","A searchable chapter-wise practice bank across all four subjects."],progress:["Your progress","Track what you have actually completed."],sources:["Official syllabus & papers","Go to the source for official scope and assessment."]};document.getElementById("pagetitle").textContent=titles[p][0];document.getElementById("pagesub").textContent=titles[p][1];if(p==="chapters")renderChapters();if(p==="repeated")renderRepeated();if(p==="pyq")renderPyq();if(p==="vault")initVault();if(p==="paperpattern")renderPattern();if(p==="progress")renderProgress()}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>go(b.dataset.page));
+document.querySelectorAll(".subject").forEach(b=>b.onclick=()=>{subject=b.dataset.subject;go("chapters");document.querySelectorAll("#subjectTabs button").forEach(x=>x.classList.toggle("active",x.dataset.sub===subject));});
+document.querySelectorAll("#subjectTabs button").forEach(b=>b.onclick=()=>{subject=b.dataset.sub;document.querySelectorAll("#subjectTabs button").forEach(x=>x.classList.toggle("active",x===b));renderChapters()});
+function renderChapters(){let d=D[subject];document.getElementById("weightNote").textContent=d.note;let q=document.getElementById("search").value.toLowerCase(),pf=document.getElementById("priorityFilter").value,sf=document.getElementById("statusFilter").value;let list=d.chapters.filter(c=>(c[0]+" "+c[3]+" "+c[4]).toLowerCase().includes(q)&&(pf==="all"||c[2]===pf)&&(sf==="all"||(sf==="done")===!!done[key(subject,c[0])]));document.getElementById("chapterList").innerHTML=list.map(c=>`<article class="card chapter"><div><h3>${c[0]}</h3><p>${c[3]}</p><div class="meta"><span class="badge ${c[2].toLowerCase()}">${c[2]} priority</span><span class="badge">${c[5]}</span><span class="badge">${done[key(subject,c[0])]?"Completed":"In progress"}</span></div></div><div class="chapterright"><div class="weight">${c[1]}<small> marks*</small></div><label title="Mark chapter complete"><input class="check" type="checkbox" ${done[key(subject,c[0])]?"checked":""} data-ch="${encodeURIComponent(c[0])}"></label></div><div class="detail"><h4>Priority topics</h4><ul>${c[3].split("; ").map(x=>`<li>${x}</li>`).join("")}</ul><h4>Repeated / high-value focus</h4><p class="muted">${c[4]}</p><h4>Practice prompt</h4><div class="q">${c[6]} <span class="badge">${c[7]}</span></div>
+<div class="resource-actions">
+<a class="primary" href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener">📘 NCERT textbook PDF</a>
+<button type="button" data-notes="${encodeURIComponent(c[0])}">▤ Short notes</button>
+<button type="button" data-quiz="${encodeURIComponent(c[0])}">✓ Chapter quick quiz</button>
+</div>
+<div class="resource-panel" data-panel="notes"><h4>Quick revision notes · ${c[0]}</h4>
+<div class="note-line"><b>Priority topics:</b> ${c[3].split("; ").join(" • ")}</div>
+<div class="note-line"><b>Repeated focus:</b> ${c[4]}</div>
+<div class="note-line"><b>Exam practice:</b> ${c[6]}</div>
+<p class="muted">Use this as a compact revision checklist. Open the NCERT PDF for the complete explanation, solved examples and exercises.</p></div>
+<div class="resource-panel" data-panel="quiz"><h4>Chapter quick test · ${c[0]}</h4>
+<p class="muted">First attempt the chapter practice prompt above without notes. Then take this quick topic-recall check.</p>
+<div class="quiz-area" data-quiz-area></div>
+</div></div></article>`).join("")||'<div class="card muted">No chapters match these filters.</div>';document.querySelectorAll(".chapter").forEach(el=>el.addEventListener("click",e=>{if(e.target.matches("input"))return;el.classList.toggle("open")}));document.querySelectorAll(".chapter input").forEach(el=>el.onchange=()=>{let ch=decodeURIComponent(el.dataset.ch);done[key(subject,ch)]=el.checked;localStorage.setItem("pcmDone",JSON.stringify(done));updateStats();renderChapters()});
+document.querySelectorAll("[data-notes]").forEach(btn=>btn.onclick=e=>{e.stopPropagation();let panel=btn.closest(".chapter").querySelector('[data-panel="notes"]');panel.classList.toggle("show");});
+document.querySelectorAll("[data-quiz]").forEach(btn=>btn.onclick=e=>{e.stopPropagation();let card=btn.closest(".chapter"),panel=card.querySelector('[data-panel="quiz"]');panel.classList.toggle("show");if(panel.dataset.ready)return;panel.dataset.ready="1";let ch=decodeURIComponent(btn.dataset.quiz),topics=card.querySelector(".detail ul").innerText.split("\n").filter(Boolean),allTopics=D[subject].chapters.filter(x=>x[0]!==ch).flatMap(x=>x[3].split("; "));let selected=topics.slice(0,3);let area=panel.querySelector("[data-quiz-area]");if(!selected.length){area.innerHTML='<p>No topic data available for this chapter.</p>';return;}let score=0,answered=0;area.innerHTML=selected.map((topic,i)=>{let distractors=allTopics.filter(x=>x.toLowerCase()!==topic.toLowerCase()).slice(i*3,i*3+2);let opts=[topic,...distractors].slice(0,3).sort(()=>Math.random()-.5);return `<div class="q"><b>Q${i+1}.</b> Which of these is listed as a priority topic for ${ch}?</div>${opts.map(o=>`<button class="quiz-option" data-answer="${encodeURIComponent(o)}" data-correct="${encodeURIComponent(topic)}">${o}</button>`).join("")}<div class="muted" data-feedback></div>`}).join("")+'<p class="muted" data-score>Score: 0/'+selected.length+'</p><p class="muted">This is a topic-recall warm-up, not an official year-labelled CBSE PYQ paper. Use the written practice prompt above for exam-style solving.</p>';area.querySelectorAll(".quiz-option").forEach(opt=>opt.onclick=()=>{let q=opt.closest(".q")||opt.parentElement;let group=[];let node=opt;while(node&&node.previousElementSibling&&!node.previousElementSibling.matches(".q"))node=node.previousElementSibling;let start=node;let next=start.nextElementSibling;while(next&& !next.matches(".q") && !next.matches("[data-feedback]")){if(next.matches(".quiz-option"))group.push(next);next=next.nextElementSibling;}let correct=decodeURIComponent(opt.dataset.answer)===decodeURIComponent(opt.dataset.correct);group.forEach(b=>{b.disabled=true;if(decodeURIComponent(b.dataset.answer)===decodeURIComponent(b.dataset.correct))b.classList.add("correct")});if(!correct)opt.classList.add("wrong");let feedback=next&&next.matches("[data-feedback]")?next:null;if(feedback)feedback.textContent=correct?"Good. This topic is in the chapter priority list.":"Review the chapter topic list; the correct topic is highlighted.";if(!opt.dataset.scored){opt.dataset.scored="1";answered++;if(correct)score++;area.querySelector("[data-score]").textContent=`Score: ${score}/${answered} answered`;}});});}
+["search","priorityFilter","statusFilter"].forEach(id=>document.getElementById(id).addEventListener("input",renderChapters));
+function renderRepeated(){document.getElementById("repeatList").innerHTML=repeated[subject].map((x,i)=>`<div class="topic"><b>${String(i+1).padStart(2,"0")} · ${x}</b><small>${subject} · Focus on concept + one timed question</small></div>`).join("")}
+document.querySelectorAll("#repeatTabs button").forEach(b=>b.onclick=()=>{subject=b.dataset.sub;document.querySelectorAll("#repeatTabs button").forEach(x=>x.classList.toggle("active",x===b));renderRepeated()});
+function renderPyq(){let q=document.getElementById("pyqSearch").value.toLowerCase(),t=document.getElementById("pyqType").value;let arr=questions[subject].filter(x=>(x[0]+" "+x[1]).toLowerCase().includes(q)&&(t==="all"||x[2]===t));document.getElementById("pyqList").innerHTML=arr.map((x,i)=>`<div class="card"><div class="meta"><span class="badge">${x[0]}</span><span class="badge">${x[2]}</span></div><p style="font-size:13px">${x[1]}</p><label class="muted" style="font-size:11px"><input type="checkbox" class="check"> Solved independently</label></div>`).join("")||'<div class="card muted">No questions match.</div>'}
+document.querySelectorAll("#pyqTabs button").forEach(b=>b.onclick=()=>{subject=b.dataset.sub;document.querySelectorAll("#pyqTabs button").forEach(x=>x.classList.toggle("active",x===b));renderPyq()});
+document.querySelectorAll("#patternTabs button").forEach(b=>b.onclick=()=>{subject=b.dataset.sub;document.querySelectorAll("#patternTabs button").forEach(x=>x.classList.toggle("active",x===b));renderPattern()});
+["pyqSearch","pyqType"].forEach(id=>document.getElementById(id).addEventListener("input",renderPyq));
+
+const patternData={
+Physics:[["MCQ",20],["Assertion–Reason",10],["Very short",10],["Short answer",25],["Long answer",25],["Case-based",10]],
+Chemistry:[["MCQ",20],["Assertion–Reason",10],["Very short",10],["Short answer",25],["Long answer",25],["Case-based",10]],
+Mathematics:[["MCQ",18],["Assertion–Reason",7],["Very short",10],["Short answer",25],["Long answer",30],["Case-based",10]],
+Biology:[["MCQ",20],["Assertion–Reason",10],["Very short",10],["Short answer",25],["Long answer",25],["Case-based",10]]
+};
+const pieColors=["#72a7ff","#f5c76b","#55d6d0","#9b8cff","#61d6a4","#ff8585"];
+function renderPattern(){
+ const values=patternData[subject];let start=0,stops=[];
+ values.forEach((v,i)=>{let end=start+v[1];stops.push(`${pieColors[i]} ${start}% ${end}%`);start=end});
+ let legend=values.map((v,i)=>`<div class="leg"><i class="swatch" style="background:${pieColors[i]}"></i>${v[0]} <b style="margin-left:auto">${v[1]}%</b></div>`).join("");
+ document.getElementById("patternCharts").innerHTML=`<div class="card piecard"><div class="pie" style="background:conic-gradient(${stops.join(",")})"><div class="piecenter"><b>100%</b><span>Question mix</span></div></div><div style="flex:1;min-width:170px"><div class="eyebrow">${subject}</div><h3 style="margin:4px 0 10px">Estimated pattern</h3><div class="legend">${legend}</div></div></div>`;
+}
+
+function renderProgress(){let html=Object.entries(D).map(([s,d])=>{let n=d.chapters.filter(c=>done[key(s,c[0])]).length,p=Math.round(n/d.chapters.length*100);return `<div class="checkrow"><span><b>${s}</b><small class="muted"> · ${n}/${d.chapters.length} chapters</small></span><b>${p}%</b></div><div class="bar" style="margin:0 0 15px"><i style="width:${p}%"></i></div>`}).join("");document.getElementById("subjectProgress").innerHTML=html}
+document.getElementById("reset").onclick=()=>{if(confirm("Reset all chapter completion ticks?")){Object.keys(done).forEach(k=>delete done[k]);localStorage.removeItem("pcmDone");updateStats();renderProgress()}};
+document.getElementById("priorityList").innerHTML=[["Physics","Ray Optics, Current Electricity, Electrostatics"],["Chemistry","Electrochemistry, Aldehydes/Ketones, Coordination"],["Mathematics","Calculus, 3D Geometry, Matrices & Determinants"],["Biology","Molecular Basis, Inheritance, Biotechnology"]].map(x=>`<div class="checkrow"><b>${x[0]}</b><span class="muted">${x[1]}</span></div>`).join("");
+updateStats();
+
+// Boardly PYQ Vault: generated prompts are explicitly practice material, never mislabelled as historical PYQs.
+const vaultSolved=JSON.parse(localStorage.getItem('boardlyVaultSolved')||'{}');
+let vaultPage=1, vaultReady=false;
+const vaultTemplates=[
+ {pattern:'MCQ-style',marks:1,stem:t=>`Choose the most appropriate statement or result related to ${t} in the context of ${'this chapter'}.`,focus:t=>`Revise the definition, governing principle and one standard application of ${t}.`},
+ {pattern:'MCQ-style',marks:1,stem:t=>`Identify the correct consequence when the key condition associated with ${t} is changed.`,focus:t=>`State the standard relationship for ${t} and identify which variable changes.`},
+ {pattern:'Assertion–Reason',marks:1,stem:t=>`Assertion: ${t} is an important concept in this chapter. Reason: Its underlying principle can be used to explain or predict related observations. Examine whether both statements are true and whether the reason explains the assertion.`,focus:t=>`Support the assertion and reason separately with the textbook principle; decide the logical link.`},
+ {pattern:'Assertion–Reason',marks:1,stem:t=>`Assertion: The result involving ${t} depends on the stated conditions. Reason: Changing those conditions may change the result. Evaluate the truth of both statements and their explanatory relationship.`,focus:t=>`Identify the conditions and explain how they affect the result for ${t}.`},
+ {pattern:'2-mark',marks:2,stem:t=>`Define or state the principle of ${t}. Write one important condition, property or implication.`,focus:t=>`Give a precise definition/principle and one relevant property or condition.`},
+ {pattern:'2-mark',marks:2,stem:t=>`Differentiate between two closely related ideas within ${t}, giving two clear points.`,focus:t=>`Use two comparison points: meaning/condition and outcome/application.`},
+ {pattern:'3-mark',marks:3,stem:t=>`Explain ${t} with a suitable labelled diagram, equation, reaction, graph or worked example wherever relevant.`,focus:t=>`Organise the answer as principle, representation (diagram/equation/reaction) and explanation.`},
+ {pattern:'3-mark',marks:3,stem:t=>`Apply ${t} to a standard board-level situation. Show the reasoning or intermediate steps and state the final result with units where applicable.`,focus:t=>`Write the relevant law/formula, substitute correctly, show steps and include units where needed.`},
+ {pattern:'Case-based',marks:4,stem:t=>`A case describes a real-life or experimental situation involving ${t}. Identify the concept being tested, interpret the given information, answer the linked sub-parts and justify the conclusion.`,focus:t=>`Extract the given facts, name the concept, answer each sub-part separately and justify using the chapter principle.`},
+ {pattern:'Case-based',marks:4,stem:t=>`In an observation-based case related to ${t}, a student records a change in the stated variables. Predict the trend, explain the reason and answer the related application questions.`,focus:t=>`Identify variables, state the expected trend, explain the mechanism and connect it to an application.`},
+ {pattern:'5-mark',marks:5,stem:t=>`Develop a complete board-style answer on ${t}. State the governing principle, derive or explain the result step by step, and discuss one relevant application or limitation.`,focus:t=>`Structure: definition/principle, derivation or mechanism, labelled representation, final result and application.`},
+ {pattern:'5-mark',marks:5,stem:t=>`Solve an extended application question based on ${t}. State assumptions, show all essential steps, and explain why the final result follows.`,focus:t=>`State assumptions, select the correct principle, show the logical/mathematical steps and interpret the answer.`}
+];
+function vaultData(sub,chapter){let chs=D[sub].chapters.filter(c=>chapter==='all'||c[0]===chapter);let out=[];chs.forEach(c=>{let topics=c[3].split(';').map(x=>x.trim()).filter(Boolean);let focus=c[4]||c[6];let idx=0;for(let n=0;n<60;n++){let topic=topics[n%topics.length]||c[0];let temp=vaultTemplates[n%vaultTemplates.length];let stem=temp.stem(topic);let id=[sub,c[0],n+1].join('|');out.push({id,chapter:c[0],topic,pattern:temp.pattern,marks:temp.marks,question:stem,focus:temp.focus(topic),number:n+1,source:'CBSE-pattern practice'});}});return out;}
+function initVault(){if(!vaultReady){['vaultSubject','vaultChapter','vaultPattern','vaultMarks','vaultSearch','vaultStatus'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{vaultPage=1;if(id==='vaultSubject')fillVaultChapters();renderVault();}));document.getElementById('vaultSearch').addEventListener('input',()=>{vaultPage=1;renderVault()});document.getElementById('vaultPrev').onclick=()=>{vaultPage=Math.max(1,vaultPage-1);renderVault()};document.getElementById('vaultNext').onclick=()=>{vaultPage++;renderVault()};vaultReady=true;}fillVaultChapters();renderVault();}
+function fillVaultChapters(){let sub=document.getElementById('vaultSubject').value,sel=document.getElementById('vaultChapter'),old=sel.value;sel.innerHTML='<option value="all">All chapters</option>'+D[sub].chapters.map(c=>`<option value="${c[0]}">${c[0]}</option>`).join('');if([...sel.options].some(o=>o.value===old))sel.value=old;}
+function renderVault(){let sub=document.getElementById('vaultSubject').value,chapter=document.getElementById('vaultChapter').value,pattern=document.getElementById('vaultPattern').value,marks=document.getElementById('vaultMarks').value,search=document.getElementById('vaultSearch').value.toLowerCase(),status=document.getElementById('vaultStatus').value;let allq=vaultData(sub,chapter).filter(q=>(pattern==='all'||q.pattern===pattern)&&(marks==='all'||q.marks===Number(marks))&&(!search||(q.question+' '+q.topic+' '+q.chapter).toLowerCase().includes(search))&&(status==='all'||(status==='solved')===!!vaultSolved[q.id]));let total=allq.length,pages=Math.max(1,Math.ceil(total/10));vaultPage=Math.min(vaultPage,pages);let pageItems=allq.slice((vaultPage-1)*10,vaultPage*10);document.getElementById('vaultCount').textContent=`Showing ${pageItems.length} of ${total} questions`;document.getElementById('vaultPage').textContent=`Page ${vaultPage} of ${pages}`;document.getElementById('vaultPrev').disabled=vaultPage<=1;document.getElementById('vaultNext').disabled=vaultPage>=pages;document.getElementById('vaultList').innerHTML=pageItems.map(q=>`<article class="vaultq"><div class="vaultqtop"><span class="badge">Q${q.number}</span><span class="badge">${q.pattern}</span><span class="badge">${q.marks} mark${q.marks>1?'s':''}</span><span class="badge">${q.chapter}</span><span class="badge">Practice · not verified PYQ</span></div><p>${q.question}</p><div class="vaultactions"><button onclick="toggleVaultAnswer('${encodeURIComponent(q.id)}')">Show answer focus</button><button class="${vaultSolved[q.id]?'donebtn':''}" onclick="toggleVaultSolved('${encodeURIComponent(q.id)}')">${vaultSolved[q.id]?'✓ Solved':'Mark solved'}</button></div><div class="vaultanswer" id="va-${encodeURIComponent(q.id)}"><b>Answer focus / marking guidance:</b> ${q.focus}<br><span class="muted">Use your NCERT text and class notes to write the complete answer. This is guidance, not an official marking scheme.</span></div></article>`).join('')||'<div class="card muted">No questions match these filters. Change the search or filters.</div>';document.getElementById('vaultTotal').textContent=Object.values(D).reduce((n,d)=>n+d.chapters.length*60,0).toLocaleString('en-IN');document.getElementById('vaultChapters').textContent=Object.values(D).reduce((n,d)=>n+d.chapters.length,0);}
+function toggleVaultAnswer(id){let el=document.getElementById('va-'+id);if(el)el.classList.toggle('show')}
+function toggleVaultSolved(id){id=decodeURIComponent(id);vaultSolved[id]=!vaultSolved[id];localStorage.setItem('boardlyVaultSolved',JSON.stringify(vaultSolved));renderVault();}
+
+</script></body></html>
